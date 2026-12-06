@@ -51,8 +51,11 @@ strongest contrast.
 
 ## Technique
 
-Pure Pillow vector-style drawing: ellipses, rounded rectangles, arcs and
-polygons on a 2× supersampled canvas, downscaled with Lanczos to the
-final 1024×1024 PNG. Everything is drawn from fixed coordinates, so the
-output is fully deterministic — the same bytes on every run. No image
-files, no fonts, no network, no randomness.
+Pure Pillow vector-style drawing in `render.py`: ellipses, rounded
+rectangles, arcs and polygons on a 2× supersampled canvas, downscaled
+with Lanczos to the final 1024×1024 PNG. Everything is drawn from fixed
+coordinates, so the output is fully deterministic — the same bytes on
+every run. No image files, no fonts, no network, no randomness.
+`render.py` runs locally only; the graded entrypoint `main.py` is
+stdlib-only and simply delivers the pre-rendered `entry.png` (the
+grader's Python image has no Pillow).

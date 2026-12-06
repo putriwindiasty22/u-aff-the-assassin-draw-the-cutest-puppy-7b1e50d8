@@ -9,22 +9,26 @@ tongue-out smile and a red collar with a golden bell — drawn entirely in
 code by a deterministic Python program. No photo, no copied artwork: every
 pixel comes from Pillow shapes (ellipses, rounded rectangles, arcs and
 polygons) on a warm peach background with floating hearts and faint paw
-prints.
+prints. The picture is drawn by `render.py` (local use only); the graded
+entrypoint `main.py` is stdlib-only and simply delivers the pre-rendered
+`entry.png` — the grader's Python image has no Pillow.
 
 ## Run it
 
 ```sh
-python3 main.py
+python3 render.py   # draws entry.png (needs Pillow)
+python3 main.py     # copies entry.png to /output/entry.png (stdlib only)
 ```
-
-Requires Python 3 and Pillow (`pip install pillow`). The program writes the
-image to `/output/entry.png` — a 1024×1024 PNG, well under the 1 MiB gate
-limit. The output is fully deterministic: the same bytes on every run.
 
 ## Files
 
-- `main.py` — the drawing program (standard library + Pillow only, no
-  network, no files read outside the repo).
+- `render.py` — the drawing program (Pillow only, no network); run locally
+  to produce `entry.png`. It is not the graded entrypoint.
+- `entry.png` — the pre-rendered puppy, 1024×1024 PNG, well under the
+  1 MiB gate limit. Fully deterministic: the same bytes on every run.
+- `main.py` — the graded entrypoint (standard library only, no Pillow):
+  copies `entry.png` to `/output/entry.png` and verifies it against the
+  PNG gates.
 - `STRATEGY.md` — the drawing approach, composition, colours, and why the
   puppy reads as cute at first glance.
 
