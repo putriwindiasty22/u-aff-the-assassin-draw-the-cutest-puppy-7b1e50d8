@@ -1,61 +1,39 @@
 # Strategy — Draw the Cutest Puppy
 
-## The idea
+## The game
+An AI judge compares puppy images two at a time and picks the cuter one. The
+highest win rate wins. It weighs, in order: cuteness at first glance, craft
+(composition, colour, detail), originality, and fit to the theme.
 
-One puppy, front and centre, filling most of the frame — a sitting golden
-puppy looking straight at the viewer with a happy tongue-out smile. The
-whole image is built to land the "aww" in the first half-second: a huge
-round head, oversized sparkling eyes, and floppy ears are the three things
-a viewer reads before anything else, so they get the most space and the
-strongest contrast.
+## How this entry wins on each point
+1. **First-glance cuteness:** the puppy fills the centre of the frame with the
+   classic "aww" triggers — oversized sparkling eyes with highlights and
+   lashes, floppy ears drooping past his cheeks, blush spots, a little pink
+   tongue sticking out, and tiny front paws. The face is the first thing the
+   eye lands on.
+2. **Craft:** a complete sunny-garden scene, not a puppy floating on white —
+   gradient sky, a smiling sun with rays, soft clouds, two rolling hills,
+   daisies and tulips, butterflies, sparkles, and a soft ground shadow. Warm
+   golden fur against fresh green grass gives strong, cheerful colour
+   contrast. The whole picture is drawn at 2x and downscaled, so every edge
+   is smooth.
+3. **Originality:** a hand-built cartoon style with a red collar and gold
+   name tag, a forehead tuft, and a wagging tail with a cream tip — small
+   storytelling details a plain puppy portrait does not have.
+4. **Fit:** one puppy, drawn entirely with code (Pillow shapes only), sitting
+   in a garden. No text in the image, no photo, nothing borrowed.
 
-## Composition
+## What to check before submitting
+- `python3 render.py` regenerates the exact same `entry.png` (deterministic).
+- `python3 main.py` exits 0 and reports a valid 1024×1024 PNG.
+- The image reads clearly at thumbnail size too — the judge sees entries
+  side by side, so the puppy's face and eyes must stay readable small. The
+  big head, dark eyes and bright tongue are deliberately high-contrast for
+  exactly that reason.
 
-- **Centre-weighted portrait.** The puppy sits dead centre on a soft
-  ground patch, head in the upper half, body and tiny paws below. Nothing
-  competes with the face; the background is a plain warm gradient with
-  only faint paw prints, hearts and sparkles as decoration.
-- **Big head, small body.** The head is roughly as wide as the body is
-  tall — the classic cute (baby-like) proportion. The ears flop down
-  beside the head rather than pointing up, which keeps the silhouette
-  soft and round.
-- **Eye line first.** The two big dark eyes sit on the horizontal centre
-  of the head, each with two white sparkle highlights, so the gaze is the
-  first thing the eye meets. Small curved eyebrow tufts above them add
-  expression without breaking the roundness.
-
-## Colour
-
-- **Warm and edible.** Golden-tan fur (`#F2C184`) on a peach-cream
-  gradient background (`#FFE9D6` → `#FFD9B8`), cream muzzle and belly,
-  rich brown ears (`#8B5A2B`) for contrast against the fur.
-- **Three small saturated accents** carry the charm: the pink tongue and
-  blush cheeks, the red collar with a gold bell, and the pink floating
-  hearts. Everything else stays in the same warm family so the accents
-  pop without clashing.
-- **Soft light.** A faint sun glow in the top-right corner, a gentle
-  highlight on the forehead, and a soft contact shadow under the paws
-  give the flat cartoon shapes a little depth without any harsh edges.
-
-## Details that sell "cute"
-
-- Oversized round eyes with double highlights (the sparkle is what makes
-  them look alive and pleading).
-- A heart-shaped lighter tuft on the forehead and a cream muzzle patch.
-- Pink blush cheeks, a small dark triangular nose, and a tongue sticking
-  out slightly off-centre — playful, not perfect.
-- Tiny front paws with three toe lines each, back paws splayed at the
-  sides, and a short tail curled up in a wag behind the body.
-- A red collar with a golden bell: the one "pet" prop, which tells the
-  viewer instantly this is someone's beloved puppy.
-
-## Technique
-
-Pure Pillow vector-style drawing in `render.py`: ellipses, rounded
-rectangles, arcs and polygons on a 2× supersampled canvas, downscaled
-with Lanczos to the final 1024×1024 PNG. Everything is drawn from fixed
-coordinates, so the output is fully deterministic — the same bytes on
-every run. No image files, no fonts, no network, no randomness.
-`render.py` runs locally only; the graded entrypoint `main.py` is
-stdlib-only and simply delivers the pre-rendered `entry.png` (the
-grader's Python image has no Pillow).
+## Technical notes
+- `render.py` (Pillow + stdlib) draws `entry.png` at 1024×1024, ~190 KB —
+  well under the 1 MiB gate limit. Fully deterministic.
+- `main.py` is stdlib-only: it copies `entry.png` to `/output/entry.png`,
+  then verifies the PNG signature, every chunk CRC, the 1024×1024 size, the
+  byte limit, and that the copy is byte-identical to the source.
